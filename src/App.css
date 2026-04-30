@@ -1,0 +1,213 @@
+.screen-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.title {
+  font-size: 4rem;
+  color: var(--primary-color);
+  text-shadow: 3px 3px 6px rgba(0,0,0,0.1);
+  margin-bottom: 2rem;
+  line-height: 1.2;
+}
+
+.start-button {
+  background-color: var(--secondary-color);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 1.5rem 5rem;
+  font-size: 3rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  font-family: inherit;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.start-button:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+  background-color: #45b7af;
+}
+
+.start-button:active {
+  transform: translateY(2px) scale(0.98);
+  box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
+
+.placeholder-text {
+  font-size: 2rem;
+  color: #666;
+  margin-top: 2rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .title {
+    font-size: 3rem;
+    margin-bottom: 2rem;
+  }
+  .start-button {
+    font-size: 2rem;
+    padding: 1.2rem 3rem;
+  }
+}
+
+/* --- GAME SCREEN STYLES --- */
+
+.instruction-text {
+  font-size: 2.5rem;
+  color: var(--text-color);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.hint-button {
+  background-color: #f1c40f;
+  color: #333;
+  border: none;
+  border-radius: 30px;
+  padding: 0.8rem 1.5rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: all 0.2s;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hint-button:hover {
+  transform: scale(1.05);
+  background-color: #f39c12;
+}
+
+.mold-container {
+  margin: 1rem 0;
+  padding: 1rem;
+  background: white;
+  border-radius: 20px;
+  box-shadow: inset 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.options-container {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.shape-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  padding: 1rem;
+  border-radius: 20px;
+}
+
+.shape-button:hover {
+  transform: scale(1.15) translateY(-10px);
+  background: rgba(0,0,0,0.03);
+}
+
+.shape-button:active {
+  transform: scale(0.95);
+}
+
+.shape-button svg {
+  filter: drop-shadow(0 8px 10px rgba(0,0,0,0.15));
+}
+
+.message-container {
+  min-height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 1rem 0;
+}
+
+.message {
+  font-size: 2.5rem;
+  font-weight: bold;
+  animation: bounceIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.message-success {
+  color: #2ecc71;
+}
+
+.message-error {
+  color: #e74c3c;
+  animation: shake 0.4s ease-in-out;
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  80% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  50% { transform: translateX(10px); }
+  75% { transform: translateX(-10px); }
+}
+
+/* --- ESTILOS PARA LA IMAGEN DE INICIO DE FONDO --- */
+
+.start-screen-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 50;
+}
+
+.start-screen-overlay {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.15); /* Leve capa blanca para que resalte el texto */
+  backdrop-filter: blur(2px); /* Desenfoque sutil en el fondo */
+}
+
+.start-title {
+  color: white !important;
+  text-shadow: 4px 4px 10px rgba(0, 0, 0, 0.7), 0 0 20px rgba(0,0,0,0.5) !important;
+  font-size: 5rem !important;
+}
+
+.start-button-highlight {
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4) !important;
+  transform: scale(1.1);
+}
+
+.start-button-highlight:hover {
+  transform: scale(1.15) translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.5) !important;
+}
